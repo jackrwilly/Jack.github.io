@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jack Wilson — The Fun Resume</title>
+<style>
+  :root{
+    --ink:#171717;
+    --paper:#f4efe6;
+    --card:#fffdf8;
+    --accent:#d85f3a;
+    --muted:#6f6a62;
+    --line:#d8d0c4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Arial, Helvetica, sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1100px;margin:auto;padding:0 28px}
+  .nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(12px);
+    background:rgba(244,239,230,.86);
+    border-bottom:1px solid rgba(23,23,23,.08);
+  }
+  .navin{height:68px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:800;letter-spacing:.12em;font-size:.9rem}
+  .tiny{font-size:.82rem;color:var(--muted)}
+  .hero{
+    min-height:82vh;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;
+    align-items:center;padding:70px 0 50px;
+  }
+  .kicker{
+    display:inline-block;padding:7px 11px;border:1px solid var(--ink);
+    border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  h1{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:clamp(3.7rem,8vw,7.6rem);
+    line-height:.86;letter-spacing:-.055em;margin:0 0 24px;
+  }
+  .hero p{font-size:1.15rem;max-width:620px;color:#38342f}
+  .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-block;text-decoration:none;color:var(--ink);
+    border:1px solid var(--ink);padding:13px 18px;border-radius:999px;
+    font-weight:700;transition:.2s;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:hover{transform:translateY(-2px)}
+  .trading-card{
+    background:var(--card);border:2px solid var(--ink);border-radius:24px;
+    padding:14px;box-shadow:12px 12px 0 var(--ink);
+    transform:rotate(2deg);max-width:390px;margin:auto;
+  }
+  .card-photo{
+    aspect-ratio:4/5;
+    border:1px solid var(--ink);border-radius:15px;
+    overflow:hidden;
+    background:#ddd;
+  }
+  .card-photo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center 35%;
+  }
+  .card-meta{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 3px}
+  .card-meta b{font-size:1.05rem}
+  .stat{font-size:.75rem;color:var(--muted)}
+  section{padding:90px 0;border-top:1px solid var(--line)}
+  .section-title{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+    margin-bottom:30px;
+  }
+  h2{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:clamp(2.4rem,5vw,4.4rem);line-height:.95;
+    letter-spacing:-.04em;margin:0;
+  }
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .work{
+    grid-column:span 6;background:var(--card);border:1px solid var(--ink);
+    border-radius:18px;overflow:hidden;min-height:360px;
+    transition:.2s;
+  }
+  .work:hover{transform:translateY(-4px)}
+  .thumb{
+    height:220px;background:#ddd;border-bottom:1px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#544f48;text-align:center;padding:24px;
+  }
+  .workbody{padding:20px}
+
+  .project-video{
+    width:100%;
+    height:220px;
+    display:block;
+    object-fit:cover;
+    background:#000;
+    border:0;
+  }
+  .eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800;color:var(--accent)}
+  .work h3{font-size:1.3rem;margin:7px 0}
+  .work p{color:var(--muted);margin:0}
+  .before-after{display:grid;grid-template-columns:1fr 80px 1fr;gap:18px;align-items:center}
+  .ba{
+    min-height:280px;border:1px dashed var(--ink);border-radius:18px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;
+    background:rgba(255,253,248,.55);font-weight:800;
+  }
+  .arrow{text-align:center;font-size:2rem}
+  .weird{
+    background:var(--ink);color:var(--paper);
+  }
+  .weird .wrap{padding-top:5px;padding-bottom:5px}
+  .weird h2{color:#fff}
+  .weird p{color:#cfc8bd}
+  .weirdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  .weirdcard{
+    border:1px solid #6d675f;border-radius:18px;padding:22px;
+    min-height:220px;background:#202020;
+  }
+  .weirdcard .num{font-family:Georgia,serif;font-size:3rem;color:var(--accent)}
+  .weirdcard img{
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+    border-radius:11px;
+    margin:12px 0 16px;
+    border:1px solid #6d675f;
+  }
+  .cardshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  .collectible{
+    border:1px solid var(--ink);background:var(--card);border-radius:16px;padding:12px;
+  }
+  .collectible .pic{
+    aspect-ratio:3/4;border-radius:11px;background:#ded7cc;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-weight:800;padding:0;overflow:hidden;
+  }
+  .collectible .pic img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+  }
+  .collectible .pic video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    background:#000;
+  }
+  .collectible b{display:block;margin-top:10px}
+  .serious{
+    max-width:780px;margin:auto;text-align:center;padding:120px 0;
+  }
+  .serious p{font-size:1.2rem;color:#3e3933}
+  .sign{font-family:Georgia,serif;font-size:2rem;margin-top:28px}
+  footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted)}
+  footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:var(--ink)}
+  @media(max-width:800px){
+    .hero{grid-template-columns:1fr;min-height:auto;padding-top:45px}
+    .trading-card{transform:none}
+    .work{grid-column:span 12}
+    .before-after{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg)}
+    .weirdgrid,.cardshelf{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){
+    h1{font-size:4.1rem}
+    .weirdgrid,.cardshelf{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap navin">
+    <div class="brand">JACK WILSON</div>
+    <div class="tiny">THE LESS-BORING RESUME</div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">You scanned the QR code. Respect.</div>
+      <h1>Okay.<br>Now the fun part.</h1>
+      <p>
+        The résumé told you where I've worked. This page is for the stuff that matters
+        a little more: what I make, how I think, and the amount of effort I'm willing
+        to put into making something actually worth looking at.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#work">See the work ↓</a>
+        <a class="btn" href="#serious">Skip to the serious bit</a>
+      </div>
+    </div>
+
+    <div class="trading-card">
+      <div class="card-photo"><img src="assets/portrait.jpg" alt="Jack Wilson"></div>
+      <div class="card-meta">
+        <div><b>JACK WILSON</b><div class="stat">Content / Editing / Ideas</div></div>
+        <div style="text-align:right"><b>RC</b><div class="stat">1/1 obviously</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>I make stuff.</h2>
+        <div class="tiny">The proof section.</div>
+      </div>
+
+      <div class="grid">
+        <article class="work">
+          <video id="featured-video" class="project-video" controls playsinline preload="metadata" src="assets/featured-video.mp4">Your browser does not support embedded video.</video>
+          <div class="workbody">
+            <div class="eyebrow">Featured project</div>
+            <h3>I created this</h3>
+            <p>I make/produce everything seen on the screen!</p>
+          </div>
+        </article>
+
+        <article class="work">
+          <video id="stream-video" class="project-video" controls playsinline preload="metadata" src="assets/stream-video.mp4">Your browser does not support embedded video.</video>
+          <div class="workbody">
+            <div class="eyebrow">Stream graphics / transitions</div>
+            <h3>Self Taught!</h3>
+            <p>I don't just shoot videos and edit them. I also have experience creating cool stream graphics and transitions for my stream!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<section class="weird">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Things that have no business<br>being on a résumé.</h2>
+        <div class="tiny">Which is why they're here.</div>
+      </div>
+      <div class="weirdgrid">
+        <div class="weirdcard">
+          <div class="num">01</div>
+          <img src="assets/flipaclip.gif" alt="Animation created in FlipaClip in 2014">
+          <p>I've been creating for a long time! I made this using FlipaClip back in Middle School in 2014!</p>
+        </div>
+        <div class="weirdcard">
+          <div class="num">02</div>
+          <img src="assets/golf-ireland.jpg" alt="Playing golf in Ireland">
+          <p>I'm a 12.2 handicap... if you don't see me kick it out from the rough. This is me playing golf in Ireland!</p>
+        </div>
+        <div class="weirdcard">
+          <div class="num">03</div>
+          <img src="assets/mountain.jpg" alt="Mountain climbing">
+          <p>I've climbed mountains, so hard work comes easy to me!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title">
+        <h2>And yes, I actually like cards.</h2>
+        <div class="tiny">Not just saying that for the application.</div>
+      </div>
+      <div class="cardshelf">
+        <div class="collectible">
+          <div class="pic"><img src="assets/ichiro.jpg" alt="Ichiro Suzuki card"></div>
+          <b>Favorite card I own</b>
+          <span class="tiny">I'm an Ichiro Super fan!</span>
+        </div>
+        <div class="collectible">
+          <div class="pic"><img src="assets/ohtani.jpg" alt="Shohei Ohtani card"></div>
+          <b>Best pull</b>
+          <span class="tiny">Best player ever? My bank account sure hopes so.</span>
+        </div>
+        <div class="collectible">
+          <div class="pic"><img src="assets/collection.jpg" alt="Jack's trading card collection"></div>
+          <b>My Collection!</b>
+          <span class="tiny">I have over 4,000 cards with some pretty awesome hits!</span>
+        </div>
+        <div class="collectible">
+          <div class="pic">
+            <video id="research-video" controls playsinline preload="metadata" src="assets/research-video.mp4">Your browser does not support embedded video.</video>
+          </div>
+          <b>I do my research</b>
+          <span class="tiny">Although I am still a novice, I love learning about cards and everything to do with the business!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="serious">
+    <div class="wrap">
+      <div class="serious">
+        <div class="kicker">Okay, seriously.</div>
+        <h2>Why I walked into the shop.</h2>
+        <p>I have been collecting cards since I was a kid, with my dad helping to start my collection with cards of his own! I want to work somewhere that not only allows me to show off my creativity and my personality, but also surrounds me with something I love... Cards! Thank you for listening to my pitch earlier and hopefully this display will intrigue you enough to give a kid a chance!</p>
+        <div class="sign">— Jack</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    jackw1813@gmail.com &nbsp; • &nbsp; Birmingham, AL &nbsp; • &nbsp; <a href="https://jackrwilly.github.io/Jack.github.io/" target="_blank" rel="noopener noreferrer">Portfolio Website</a>
+  </div>
+</footer>
+
+
+</body>
+</html>
